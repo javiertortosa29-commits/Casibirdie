@@ -123,7 +123,7 @@ window.editForm={winner:"p1",diff:""};
 window.openStanding=null;
 window.calView="jornadas";
 window.calFilter="todos";
-window.statsPlayer=PLAYERS[0];
+window.statsPlayer="Javi T.";
 
 onValue(rref,(snap)=>{
   window.results=snap.val()||{};
@@ -295,7 +295,7 @@ function renderResultados(){
       const s2=r.winner==="p2"?`<span style="color:var(--win);font-weight:700">✓ Gana</span>`:r.winner==="draw"?`<span style="color:var(--gold)">½</span>`:`<span style="color:var(--muted)">—</span>`;
       const mid=r.winner==="draw"?"Empate":`${r.diff} hoyo${r.diff!==1?"s":""}`;
       h+=`<div class="result-row">
-        <div style="flex:1;text-align:center;border-radius:8px;padding:4px 0;background:${r.winner==="p1"?"rgba(34,197,94,.15)":"rgba(0,0,0,.2)";font-size:12px">${s1}</div>
+        <div style="flex:1;text-align:center;border-radius:8px;padding:4px 0;background:${r.winner==="p1"?"rgba(34,197,94,.15)":"rgba(0,0,0,.2)"};font-size:12px">${s1}</div>
         <div style="background:var(--surface);border-radius:8px;padding:4px 10px;font-weight:700;color:var(--accent);font-size:13px">${mid}</div>
         <div style="flex:1;text-align:center;border-radius:8px;padding:4px 0;background:${r.winner==="p2"?"rgba(34,197,94,.15)":"rgba(0,0,0,.2)"};font-size:12px">${s2}</div>
       </div>`;
