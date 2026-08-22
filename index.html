@@ -4,7 +4,7 @@
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0"/>
   <title>Liga Match Play Casi Birdie</title>
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>â›³</text></svg>"/>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⛳</text></svg>"/>
   <style>
     *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
     :root{
@@ -72,15 +72,15 @@
   </style>
 </head>
 <body>
-<div id="loading"><div class="spin">â›³</div><div style="color:var(--accent);font-size:18px;font-weight:700">Cargando liga...</div></div>
+<div id="loading"><div class="spin">⛳</div><div style="color:var(--accent);font-size:18px;font-weight:700">Cargando liga...</div></div>
 <div id="sync"></div>
 <div id="toast"></div>
 <div id="header">
   <div class="row">
-    <span style="font-size:26px">â›³</span>
+    <span style="font-size:26px">⛳</span>
     <div>
       <div style="font-size:17px;font-weight:800;color:var(--accent)">Liga Match Play Casi Birdie</div>
-      <div style="font-size:11px;color:var(--gold);font-weight:600">16 Jugadores Â· Sepâ€“Dic 2026</div>
+      <div style="font-size:11px;color:var(--gold);font-weight:600">16 Jugadores · Sep–Dic 2026</div>
     </div>
     <div style="margin-left:auto;text-align:right">
       <div style="font-size:20px;font-weight:800;color:var(--gold)" id="progress-count">0/120</div>
@@ -91,25 +91,24 @@
 </div>
 <div id="content"></div>
 <nav id="nav">
-  <button class="active" onclick="showTab('clasificacion')">ðŸ† Tabla</button>
-  <button onclick="showTab('resultados')">â›³ Partidos</button>
-  <button onclick="showTab('calendario')">ðŸ“… Calendario</button>
-  <button onclick="showTab('estadisticas')">ðŸ“Š Stats</button>
+  <button class="active" onclick="showTab('clasificacion')">🏆 Tabla</button>
+  <button onclick="showTab('resultados')">⛳ Partidos</button>
+  <button onclick="showTab('calendario')">📅 Calendario</button>
+  <button onclick="showTab('estadisticas')">📊 Stats</button>
 </nav>
 
 <script type="module">
 import{initializeApp}from"https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
 import{getDatabase,ref,onValue,set}from"https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js";
 
-const firebaseConfig = {
-  apiKey: "AIzaSyD0_KLRuIPkCBkGC_WDyRKKArIvhxoXu-8",
-  authDomain: "liga-casi-birdie.firebaseapp.com",
-  databaseURL: "https://liga-casi-birdie-default-rtdb.europe-west1.firebasedatabase.app",
-  projectId: "liga-casi-birdie",
-  storageBucket: "liga-casi-birdie.firebasestorage.app",
-  messagingSenderId: "400141606913",
-  appId: "1:400141606913:web:422d122b2f84eb2eae2000",
-  measurementId: "G-1ZGQZN7RYV"
+const firebaseConfig={
+  apiKey:"AIzaSyD0_KLRuIPkCBkGC_WDyRKKArIvhxoXu-8",
+  authDomain:"liga-casi-birdie.firebaseapp.com",
+  databaseURL:"https://liga-casi-birdie-default-rtdb.europe-west1.firebasedatabase.app",
+  projectId:"liga-casi-birdie",
+  storageBucket:"liga-casi-birdie.firebasestorage.app",
+  messagingSenderId:"400141606913",
+  appId:"1:400141606913:web:422d122b2f84eb2eae2000"
 };
 
 const app=initializeApp(firebaseConfig);
@@ -136,42 +135,42 @@ window.saveResult=async(key,p1,p2,winner,diff)=>{
   setSyncStatus("saving");
   try{
     await set(ref(db,`resultados_16/${key}`),{p1,p2,winner,diff:parseInt(diff)||0});
-    setSyncStatus("saved");showToast("âœ“ Guardado");
+    setSyncStatus("saved");showToast("✓ Guardado");
     setTimeout(()=>setSyncStatus(""),2000);
-  }catch(e){setSyncStatus("error");showToast("âŒ Error");}
+  }catch(e){setSyncStatus("error");showToast("❌ Error");}
 };
 window.deleteResult=async(key)=>{
   setSyncStatus("saving");
-  try{await set(ref(db,`resultados_16/${key}`),null);setSyncStatus("saved");showToast("ðŸ—‘ï¸ Borrado");setTimeout(()=>setSyncStatus(""),2000);}
+  try{await set(ref(db,`resultados_16/${key}`),null);setSyncStatus("saved");showToast("🗑️ Borrado");setTimeout(()=>setSyncStatus(""),2000);}
   catch(e){setSyncStatus("error");}
 };
 
 function setSyncStatus(st){
   const el=document.getElementById("sync");
-  el.textContent=st==="saving"?"Guardandoâ€¦":st==="saved"?"âœ“ Guardado":st==="error"?"âŒ Error":"";
+  el.textContent=st==="saving"?"Guardando…":st==="saved"?"✓ Guardado":st==="error"?"❌ Error":"";
   el.style.color=st==="saving"?"var(--gold)":st==="saved"?"var(--win)":st==="error"?"var(--red)":"var(--muted)";
 }
 </script>
 
 <script>
-const PLAYERS=["Javi T.","Pablo","Carlos","JosÃ©mi B.","Monty","Javier J.","Fernando S.","Manolo","JosÃ© V. P.","IÃ±aki","Javier D.","Vicente B.","Vicente A.","Pedro","Vicente G.","Fernando M."];
+const PLAYERS=["Javi T.","Pablo","Carlos","Josémi B.","Monty","Javier J.","Fernando S.","Manolo","José V. P.","Iñaki","Javier D.","Vicente B.","Vicente A.","Pedro","Vicente G.","Fernando M."];
 
 const JORNADAS=[
-  [["Javi T.","Fernando M."],["Pablo","Vicente G."],["Carlos","Pedro"],["JosÃ©mi B.","Vicente A."],["Monty","Vicente B."],["Javier J.","Javier D."],["Fernando S.","IÃ±aki"],["Manolo","JosÃ© V. P."]],
-  [["Javi T.","Vicente G."],["Fernando M.","Pedro"],["Pablo","Vicente A."],["Carlos","Vicente B."],["JosÃ©mi B.","Javier D."],["Monty","IÃ±aki"],["Javier J.","JosÃ© V. P."],["Fernando S.","Manolo"]],
-  [["Javi T.","Pedro"],["Vicente G.","Vicente A."],["Fernando M.","Vicente B."],["Pablo","Javier D."],["Carlos","IÃ±aki"],["JosÃ©mi B.","JosÃ© V. P."],["Monty","Manolo"],["Javier J.","Fernando S."]],
-  [["Javi T.","Vicente A."],["Pedro","Vicente B."],["Vicente G.","Javier D."],["Fernando M.","IÃ±aki"],["Pablo","JosÃ© V. P."],["Carlos","Manolo"],["JosÃ©mi B.","Fernando S."],["Monty","Javier J."]],
-  [["Javi T.","Vicente B."],["Vicente A.","Javier D."],["Pedro","IÃ±aki"],["Vicente G.","JosÃ© V. P."],["Fernando M.","Manolo"],["Pablo","Fernando S."],["Carlos","Javier J."],["JosÃ©mi B.","Monty"]],
-  [["Javi T.","Javier D."],["Vicente B.","IÃ±aki"],["Vicente A.","JosÃ© V. P."],["Pedro","Manolo"],["Vicente G.","Fernando S."],["Fernando M.","Javier J."],["Pablo","Monty"],["Carlos","JosÃ©mi B."]],
-  [["Javi T.","IÃ±aki"],["Javier D.","JosÃ© V. P."],["Vicente B.","Manolo"],["Vicente A.","Fernando S."],["Pedro","Javier J."],["Vicente G.","Monty"],["Fernando M.","JosÃ©mi B."],["Pablo","Carlos"]],
-  [["Javi T.","JosÃ© V. P."],["IÃ±aki","Manolo"],["Javier D.","Fernando S."],["Vicente B.","Javier J."],["Vicente A.","Monty"],["Pedro","JosÃ©mi B."],["Vicente G.","Carlos"],["Fernando M.","Pablo"]],
-  [["Javi T.","Manolo"],["JosÃ© V. P.","Fernando S."],["IÃ±aki","Javier J."],["Javier D.","Monty"],["Vicente B.","JosÃ©mi B."],["Vicente A.","Carlos"],["Pedro","Pablo"],["Vicente G.","Fernando M."]],
-  [["Javi T.","Fernando S."],["Manolo","Javier J."],["JosÃ© V. P.","Monty"],["IÃ±aki","JosÃ©mi B."],["Javier D.","Carlos"],["Vicente B.","Pablo"],["Vicente A.","Fernando M."],["Pedro","Vicente G."]],
-  [["Javi T.","Javier J."],["Fernando S.","Monty"],["Manolo","JosÃ©mi B."],["JosÃ© V. P.","Carlos"],["IÃ±aki","Pablo"],["Javier D.","Fernando M."],["Vicente B.","Vicente G."],["Vicente A.","Pedro"]],
-  [["Javi T.","Monty"],["Javier J.","JosÃ©mi B."],["Fernando S.","Carlos"],["Manolo","Pablo"],["JosÃ© V. P.","Fernando M."],["IÃ±aki","Vicente G."],["Javier D.","Pedro"],["Vicente B.","Vicente A."]],
-  [["Javi T.","JosÃ©mi B."],["Monty","Carlos"],["Javier J.","Pablo"],["Fernando S.","Fernando M."],["Manolo","Vicente G."],["JosÃ© V. P.","Pedro"],["IÃ±aki","Vicente A."],["Javier D.","Vicente B."]],
-  [["Javi T.","Carlos"],["JosÃ©mi B.","Pablo"],["Monty","Fernando M."],["Javier J.","Vicente G."],["Fernando S.","Pedro"],["Manolo","Vicente A."],["JosÃ© V. P.","Vicente B."],["IÃ±aki","Javier D."]],
-  [["Javi T.","Pablo"],["Carlos","Fernando M."],["JosÃ©mi B.","Vicente G."],["Monty","Pedro"],["Javier J.","Vicente A."],["Fernando S.","Vicente B."],["Manolo","Javier D."],["JosÃ© V. P.","IÃ±aki"]],
+  [["Javi T.","Fernando M."],["Pablo","Vicente G."],["Carlos","Pedro"],["Josémi B.","Vicente A."],["Monty","Vicente B."],["Javier J.","Javier D."],["Fernando S.","Iñaki"],["Manolo","José V. P."]],
+  [["Javi T.","Vicente G."],["Fernando M.","Pedro"],["Pablo","Vicente A."],["Carlos","Vicente B."],["Josémi B.","Javier D."],["Monty","Iñaki"],["Javier J.","José V. P."],["Fernando S.","Manolo"]],
+  [["Javi T.","Pedro"],["Vicente G.","Vicente A."],["Fernando M.","Vicente B."],["Pablo","Javier D."],["Carlos","Iñaki"],["Josémi B.","José V. P."],["Monty","Manolo"],["Javier J.","Fernando S."]],
+  [["Javi T.","Vicente A."],["Pedro","Vicente B."],["Vicente G.","Javier D."],["Fernando M.","Iñaki"],["Pablo","José V. P."],["Carlos","Manolo"],["Josémi B.","Fernando S."],["Monty","Javier J."]],
+  [["Javi T.","Vicente B."],["Vicente A.","Javier D."],["Pedro","Iñaki"],["Vicente G.","José V. P."],["Fernando M.","Manolo"],["Pablo","Fernando S."],["Carlos","Javier J."],["Josémi B.","Monty"]],
+  [["Javi T.","Javier D."],["Vicente B.","Iñaki"],["Vicente A.","José V. P."],["Pedro","Manolo"],["Vicente G.","Fernando S."],["Fernando M.","Javier J."],["Pablo","Monty"],["Carlos","Josémi B."]],
+  [["Javi T.","Iñaki"],["Javier D.","José V. P."],["Vicente B.","Manolo"],["Vicente A.","Fernando S."],["Pedro","Javier J."],["Vicente G.","Monty"],["Fernando M.","Josémi B."],["Pablo","Carlos"]],
+  [["Javi T.","José V. P."],["Iñaki","Manolo"],["Javier D.","Fernando S."],["Vicente B.","Javier J."],["Vicente A.","Monty"],["Pedro","Josémi B."],["Vicente G.","Carlos"],["Fernando M.","Pablo"]],
+  [["Javi T.","Manolo"],["José V. P.","Fernando S."],["Iñaki","Javier J."],["Javier D.","Monty"],["Vicente B.","Josémi B."],["Vicente A.","Carlos"],["Pedro","Pablo"],["Vicente G.","Fernando M."]],
+  [["Javi T.","Fernando S."],["Manolo","Javier J."],["José V. P.","Monty"],["Iñaki","Josémi B."],["Javier D.","Carlos"],["Vicente B.","Pablo"],["Vicente A.","Fernando M."],["Pedro","Vicente G."]],
+  [["Javi T.","Javier J."],["Fernando S.","Monty"],["Manolo","Josémi B."],["José V. P.","Carlos"],["Iñaki","Pablo"],["Javier D.","Fernando M."],["Vicente B.","Vicente G."],["Vicente A.","Pedro"]],
+  [["Javi T.","Monty"],["Javier J.","Josémi B."],["Fernando S.","Carlos"],["Manolo","Pablo"],["José V. P.","Fernando M."],["Iñaki","Vicente G."],["Javier D.","Pedro"],["Vicente B.","Vicente A."]],
+  [["Javi T.","Josémi B."],["Monty","Carlos"],["Javier J.","Pablo"],["Fernando S.","Fernando M."],["Manolo","Vicente G."],["José V. P.","Pedro"],["Iñaki","Vicente A."],["Javier D.","Vicente B."]],
+  [["Javi T.","Carlos"],["Josémi B.","Pablo"],["Monty","Fernando M."],["Javier J.","Vicente G."],["Fernando S.","Pedro"],["Manolo","Vicente A."],["José V. P.","Vicente B."],["Iñaki","Javier D."]],
+  [["Javi T.","Pablo"],["Carlos","Fernando M."],["Josémi B.","Vicente G."],["Monty","Pedro"],["Javier J.","Vicente A."],["Fernando S.","Vicente B."],["Manolo","Javier D."],["José V. P.","Iñaki"]],
 ];
 const TOTAL=JORNADAS.reduce((s,j)=>s+j.length,0);
 
@@ -215,19 +214,19 @@ function render(){
   else renderStats();
 }
 
-// â”€â”€ CLASIFICACIÃ“N â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+// ── CLASIFICACIÓN ─────────────────────────────────────────────────────────────
 function renderClasif(){
   const st=getStandings(window.results);
-  const medals=["ðŸ¥‡","ðŸ¥ˆ","ðŸ¥‰"];
+  const medals=["🥇","🥈","🥉"];
   const zStyle=pos=>{
     if(pos<=6)return"background:rgba(245,197,24,.08);border-color:rgba(245,197,24,.3)";
     if(pos<=10)return"background:rgba(74,222,128,.06);border-color:rgba(74,222,128,.2)";
     return"background:rgba(248,113,113,.05);border-color:rgba(248,113,113,.15)";
   };
   let h=`<div class="zones">
-    <div class="zone" style="background:rgba(245,197,24,.15);color:var(--gold)">ðŸ† Campeones (1-6)</div>
-    <div class="zone" style="background:rgba(74,222,128,.1);color:var(--accent)">âš¡ Play-In (7-10)</div>
-    <div class="zone" style="background:rgba(248,113,113,.1);color:var(--red)">ðŸŽ¯ Cons. (11-16)</div>
+    <div class="zone" style="background:rgba(245,197,24,.15);color:var(--gold)">🏆 Campeones (1-6)</div>
+    <div class="zone" style="background:rgba(74,222,128,.1);color:var(--accent)">⚡ Play-In (7-10)</div>
+    <div class="zone" style="background:rgba(248,113,113,.1);color:var(--red)">🎯 Cons. (11-16)</div>
   </div>`;
   st.forEach((p,i)=>{
     const pos=i+1,open=window.openStanding===p.name;
@@ -237,7 +236,7 @@ function renderClasif(){
         <div style="width:28px;text-align:center;font-size:${pos<=3?18:14}px;font-weight:700;color:${pos<=3?"var(--gold)":"var(--muted)"}">${pos<=3?medals[pos-1]:pos}</div>
         <div style="flex:1">
           <div style="font-weight:700;font-size:15px">${p.name}</div>
-          <div style="font-size:11px;color:var(--muted)">${p.played} jug Â· ${p.w}V ${p.d}E ${p.l}D</div>
+          <div style="font-size:11px;color:var(--muted)">${p.played} jug · ${p.w}V ${p.d}E ${p.l}D</div>
         </div>
         <div style="text-align:right;margin-right:8px">
           <div style="font-size:22px;font-weight:800;color:var(--accent)">${p.pts}</div>
@@ -257,7 +256,7 @@ function renderClasif(){
 }
 window.toggleStand=function(n){window.openStanding=window.openStanding===n?null:n;renderClasif();};
 
-// â”€â”€ RESULTADOS â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+// ── RESULTADOS ────────────────────────────────────────────────────────────────
 function renderResultados(){
   const ji=window.currentJornada;
   const jornada=JORNADAS[ji];
@@ -267,16 +266,16 @@ function renderResultados(){
   const ef=window.editForm;
 
   let h=`<div class="jorn-sel">
-    <button class="btn btn-surface" style="padding:8px 14px" onclick="changeJ(${ji-1})">â€¹</button>
+    <button class="btn btn-surface" style="padding:8px 14px" onclick="changeJ(${ji-1})">‹</button>
     <div class="jorn-info">
       <div style="font-weight:700;color:var(--accent)">Jornada ${ji+1}</div>
       <div style="font-size:11px;color:var(--muted)">${done}/${jornada.length} completados</div>
     </div>
-    <button class="btn btn-surface" style="padding:8px 14px" onclick="changeJ(${ji+1})">â€º</button>
+    <button class="btn btn-surface" style="padding:8px 14px" onclick="changeJ(${ji+1})">›</button>
   </div>`;
 
   if(pendJ>=0&&pendJ!==ji)
-    h+=`<button class="btn btn-gold btn-block" style="font-size:12px" onclick="changeJ(${pendJ})">Ir a jornada pendiente (${pendJ+1}) âš¡</button>`;
+    h+=`<button class="btn btn-gold btn-block" style="font-size:12px" onclick="changeJ(${pendJ})">Ir a jornada pendiente (${pendJ+1}) ⚡</button>`;
 
   jornada.forEach(([p1,p2])=>{
     const k=mKey(p1,p2,ji);const r=window.results[k];const isEd=window.editingMatch===k;
@@ -292,8 +291,8 @@ function renderResultados(){
       </div>`;
 
     if(r&&!isEd){
-      const s1=r.winner==="p1"?`<span style="color:var(--win);font-weight:700">âœ“ Gana</span>`:r.winner==="draw"?`<span style="color:var(--gold)">Â½</span>`:`<span style="color:var(--muted)">â€”</span>`;
-      const s2=r.winner==="p2"?`<span style="color:var(--win);font-weight:700">âœ“ Gana</span>`:r.winner==="draw"?`<span style="color:var(--gold)">Â½</span>`:`<span style="color:var(--muted)">â€”</span>`;
+      const s1=r.winner==="p1"?`<span style="color:var(--win);font-weight:700">✓ Gana</span>`:r.winner==="draw"?`<span style="color:var(--gold)">½</span>`:`<span style="color:var(--muted)">—</span>`;
+      const s2=r.winner==="p2"?`<span style="color:var(--win);font-weight:700">✓ Gana</span>`:r.winner==="draw"?`<span style="color:var(--gold)">½</span>`:`<span style="color:var(--muted)">—</span>`;
       const mid=r.winner==="draw"?"Empate":`${r.diff} hoyo${r.diff!==1?"s":""}`;
       h+=`<div class="result-row">
         <div style="flex:1;text-align:center;border-radius:8px;padding:4px 0;background:${r.winner==="p1"?"rgba(34,197,94,.15)":"rgba(0,0,0,.2)";font-size:12px">${s1}</div>
@@ -315,14 +314,14 @@ function renderResultados(){
         <div class="form-actions">
           <button class="btn btn-accent" style="flex:2" onclick="submitR('${kS}','${p1S}','${p2S}')">Guardar</button>
           ${r?`<button class="btn btn-red" style="flex:1" onclick="delR('${kS}')">Borrar</button>`:""}
-          <button class="btn btn-surface" style="flex:1" onclick="cancelEd()">âœ•</button>
+          <button class="btn btn-surface" style="flex:1" onclick="cancelEd()">✕</button>
         </div>
       </div>`;
     }
 
     if(!isEd){
       h+=`<button class="btn ${r?"btn-surface":"btn-accent"} btn-block" style="margin-top:${r?8:10}px;font-size:12px" onclick="startEd('${kS}','${p1S}','${p2S}')">
-        ${r?"âœï¸ Editar":"â›³ Introducir resultado"}
+        ${r?"✏️ Editar":"⛳ Introducir resultado"}
       </button>`;
     }
     h+=`</div>`;
@@ -337,12 +336,12 @@ window.setW=function(k,w){window.editForm.winner=w;if(w==="draw")window.editForm
 window.setD=function(k,d){window.editForm.diff=d;renderResultados();};
 window.submitR=async function(k,p1,p2){
   const{winner,diff}=window.editForm;
-  if(winner!=="draw"&&(!diff||diff==="0")){showToast("âš ï¸ Elige diferencia de hoyos");return;}
+  if(winner!=="draw"&&(!diff||diff==="0")){showToast("⚠️ Elige diferencia de hoyos");return;}
   await window.saveResult(k,p1,p2,winner,winner==="draw"?0:diff);window.editingMatch=null;
 };
 window.delR=async function(k){await window.deleteResult(k);window.editingMatch=null;};
 
-// â”€â”€ CALENDARIO â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+// ── CALENDARIO ────────────────────────────────────────────────────────────────
 function renderCalendario(){
   const view=window.calView,filter=window.calFilter;
   const pending=[],played=[];
@@ -364,14 +363,14 @@ function renderCalendario(){
       ${[...PLAYERS].sort().map(p=>`<option value="${p}" ${filter===p?"selected":""}>${p}</option>`).join("")}
     </select>`;
   }
-  h+=`<div class="sec-title" style="color:var(--gold)">â³ Pendientes (${pF.length})</div>`;
-  if(pF.length===0)h+=`<div class="card" style="text-align:center;color:var(--win)">âœ“ Sin partidos pendientes${filter!=="todos"?" para este jugador":""}</div>`;
+  h+=`<div class="sec-title" style="color:var(--gold)">⏳ Pendientes (${pF.length})</div>`;
+  if(pF.length===0)h+=`<div class="card" style="text-align:center;color:var(--win)">✓ Sin partidos pendientes${filter!=="todos"?" para este jugador":""}</div>`;
   else Object.entries(grp(pF)).forEach(([ji,ms])=>{
     h+=`<div class="j-title">JORNADA ${parseInt(ji)+1}</div>`;
     ms.forEach(e=>{h+=`<div class="match-mini"><span class="mp left">${e.p1}</span><span style="font-size:10px;color:var(--muted);min-width:24px;text-align:center">vs</span><span class="mp">${e.p2}</span></div>`;});
   });
   if(dF.length>0){
-    h+=`<div class="sec-title" style="color:var(--accent);margin-top:12px">âœ“ Jugados (${dF.length})</div>`;
+    h+=`<div class="sec-title" style="color:var(--accent);margin-top:12px">✓ Jugados (${dF.length})</div>`;
     Object.entries(grp(dF)).forEach(([ji,ms])=>{
       h+=`<div class="j-title">JORNADA ${parseInt(ji)+1}</div>`;
       ms.forEach(e=>{
@@ -387,7 +386,7 @@ function renderCalendario(){
 window.setCalView=function(v){window.calView=v;if(v==="jornadas")window.calFilter="todos";renderCalendario();};
 window.setCalFilter=function(v){window.calFilter=v;renderCalendario();};
 
-// â”€â”€ ESTADÃSTICAS â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+// ── ESTADÍSTICAS ──────────────────────────────────────────────────────────────
 function renderStats(){
   const st=getStandings(window.results);
   const sel=window.statsPlayer;
@@ -408,12 +407,12 @@ function renderStats(){
   const posCol=pos<=6?"var(--gold)":pos<=10?"var(--accent)":"var(--red)";
 
   let h=`<select class="psel" onchange="setStatP(this.value)">
-    ${st.map(s=>`<option value="${s.name}" ${s.name===sel?"selected":""}>${s.name} â€” ${s.pts}pts (#${st.findIndex(x=>x.name===s.name)+1})</option>`).join("")}
+    ${st.map(s=>`<option value="${s.name}" ${s.name===sel?"selected":""}>${s.name} — ${s.pts}pts (#${st.findIndex(x=>x.name===s.name)+1})</option>`).join("")}
   </select>`;
 
   if(p){
     h+=`<div class="stats-grid">
-      <div class="stat-card"><div class="big" style="font-size:26px;font-weight:800;color:${posCol}">#${pos}</div><div style="font-size:11px;color:var(--muted)">PosiciÃ³n</div></div>
+      <div class="stat-card"><div class="big" style="font-size:26px;font-weight:800;color:${posCol}">#${pos}</div><div style="font-size:11px;color:var(--muted)">Posición</div></div>
       <div class="stat-card"><div class="big" style="font-size:26px;font-weight:800;color:var(--accent)">${p.pts}</div><div style="font-size:11px;color:var(--muted)">Puntos</div></div>
       <div class="stat-card"><div class="big" style="font-size:26px;font-weight:800;color:${pct>=50?"var(--win)":"var(--red)"}">${pct}%</div><div style="font-size:11px;color:var(--muted)">% Victorias</div></div>
       <div class="stat-card"><div class="big" style="font-size:26px;font-weight:800;color:${p.hoyos>=0?"var(--win)":"var(--red)"}">${p.hoyos>0?"+":""}${p.hoyos}</div><div style="font-size:11px;color:var(--muted)">Dif. hoyos</div></div>
@@ -429,11 +428,11 @@ function renderStats(){
       <div style="font-size:11px;color:var(--muted);text-align:center">${p.played} de 15 partidos jugados</div>
     </div>
     <div class="sec-title">Historial de partidos</div>`;
-    if(history.length===0)h+=`<div class="card" style="text-align:center;color:var(--muted);font-size:13px">Sin partidos jugados aÃºn</div>`;
+    if(history.length===0)h+=`<div class="card" style="text-align:center;color:var(--muted);font-size:13px">Sin partidos jugados aún</div>`;
     history.forEach(hh=>{
       const col=hh.outcome==="win"?"var(--win)":hh.outcome==="lose"?"var(--red)":"var(--gold)";
       const dotBg=hh.outcome==="win"?"rgba(34,197,94,.2)":hh.outcome==="lose"?"rgba(239,68,68,.2)":"rgba(245,197,24,.2)";
-      const sym=hh.outcome==="win"?"âœ“":hh.outcome==="lose"?"âœ—":"=";
+      const sym=hh.outcome==="win"?"✓":hh.outcome==="lose"?"✗":"=";
       const res=hh.outcome==="draw"?"Empate":hh.hoyo>0?`+${hh.hoyo} hoyos`:`${hh.hoyo} hoyos`;
       h+=`<div class="hist-row">
         <div class="out-dot" style="background:${dotBg};color:${col}">${sym}</div>
